@@ -1,0 +1,665 @@
+Конечно. Ниже полный обновлённый код. Он использует фотографии в формате PNG с названиями B001.png, B002.png и т. д.
+
+Скопируй весь код в файл index.html.
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Собери свой брелок</title>
+
+  <style>
+    :root {
+      --pink: #e889a8;
+      --pink-dark: #d56f91;
+      --text: #3b3035;
+      --muted: #8b7c83;
+      --background: #fff8fa;
+      --white: #ffffff;
+      --border: #eadde2;
+      --blue: #27a7e7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--background);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 28px 16px;
+      text-align: center;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    h2 {
+      margin: 30px 0 8px;
+      font-size: 22px;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    main {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 20px 14px 190px;
+    }
+
+    .hint {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--muted);
+    }
+
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .photo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 135px;
+      padding: 8px;
+      color: #ad9da4;
+      background: #ffffff;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .card-info {
+      padding: 10px;
+    }
+
+    .code {
+      margin-bottom: 4px;
+      color: var(--pink-dark);
+      font-weight: bold;
+    }
+
+    .name {
+      min-height: 18px;
+      font-size: 14px;
+    }
+
+    .counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .counter button {
+      width: 32px;
+      height: 32px;
+      color: white;
+      background: var(--pink);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .counter button:hover {
+      background: var(--pink-dark);
+    }
+
+    .counter-value {
+      min-width: 20px;
+      font-weight: bold;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--pink);
+    }
+
+    .form-box {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .field {
+      display: block;
+      padding: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .field-title {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .summary {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      z-index: 5;
+      padding: 15px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .summary-line {
+      margin-bottom: 4px;
+    }
+
+    .total {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .send-button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      color: white;
+      background: var(--blue);
+      font-weight: bold;
+    }
+
+    .send-button:hover {
+      background: #168fc9;
+    }
+
+    .error-message {
+      margin-top: 8px;
+      color: #c44262;
+      font-size: 14px;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      .catalog {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .photo {
+        height: 125px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Собери свой брелок</h1>
+    <p>Выбери любые 5 бусин — одинаковые тоже можно</p>
+  </header>
+
+  <main>
+
+    <h2>Бусины</h2>
+
+    <span class="hint">
+      Первые 5 бусин входят в стоимость брелока.
+      Каждая дополнительная бусина — +1 BYN.
+    </span>
+
+    <div id="beads" class="catalog"></div>
+
+    <h2>Металлические шармики</h2>
+
+    <span class="hint">
+      Можно выбрать до 2 металлических шармиков. Они входят в базовую стоимость.
+    </span>
+
+    <div class="options">
+      <label class="option">
+        <input
+          type="checkbox"
+          value="Крест"
+          class="charm"
+          onchange="limitCharms(this)"
+        >
+        Крест
+      </label>
+
+      <label class="option">
+        <input
+          type="checkbox"
+          value="Лапка"
+          class="charm"
+          onchange="limitCharms(this)"
+        >
+        Лапка
+      </label>
+
+      <label class="option">
+        <input
+          type="checkbox"
+          value="Сердечко"
+          class="charm"
+          onchange="limitCharms(this)"
+        >
+        Сердечко
+      </label>
+
+      <label class="option">
+        <input
+          type="checkbox"
+          value="Цветочек"
+          class="charm"
+          onchange="limitCharms(this)"
+        >
+        Цветочек
+      </label>
+
+      <label class="option">
+        <input
+          type="checkbox"
+          value="Звезда"
+          class="charm"
+          onchange="limitCharms(this)"
+        >
+        Звезда
+      </label>
+
+      <label class="option">
+        <input
+          type="checkbox"
+          value="Бантик"
+          class="charm"
+          onchange="limitCharms(this)"
+        >
+        Бантик
+      </label>
+    </div>
+
+    <h2>Дополнительно</h2>
+
+    <div class="options">
+      <label class="option">
+        <input
+          id="ribbon"
+          type="checkbox"
+          onchange="updateTotal()"
+        >
+        Добавить ленточку — +0,50 BYN
+      </label>
+
+      <label class="option">
+        <input
+          id="figure"
+          type="checkbox"
+          onchange="updateTotal()"
+        >
+        Добавить фигурку из термомозаики — +3 BYN
+      </label>
+    </div>
+
+    <h2>Данные для заказа</h2>
+
+    <div class="form-box">
+      <label class="field">
+        <span class="field-title">Ваше имя или ник</span>
+        <input
+          id="name"
+          type="text"
+          placeholder="@username или имя"
+        >
+      </label>
+
+      <label class="field">
+        <span class="field-title">Комментарий к заказу</span>
+        <textarea
+          id="comment"
+          rows="3"
+          placeholder="Например: хочу розовую ленточку"
+        ></textarea>
+      </label>
+
+      <div id="errorMessage" class="error-message"></div>
+    </div>
+
+  </main>
+
+  <div class="summary">
+    <div class="summary-line">
+      Выбрано бусин: <b id="beadCount">0</b>
+    </div>
+
+    <div class="summary-line">
+      Выбрано шармиков: <b id="charmCount">0</b> из 2
+    </div>
+
+    <div class="total">
+      Итого: <span id="total">12,00</span> BYN
+    </div>
+
+    <button class="send-button" onclick="sendOrder()">
+      Сформировать заказ для Telegram
+    </button>
+  </div>
+
+  <script>
+    const BASE_PRICE = 12;
+    const INCLUDED_BEADS = 5;
+    const EXTRA_BEAD_PRICE = 1;
+    const RIBBON_PRICE = 0.5;
+    const FIGURE_PRICE = 3;
+
+    const selectedBeads = {};
+
+    // Создаём 60 карточек бусин: B001–B060
+    for (let i = 1; i <= 60; i++) {
+      const code = `B${String(i).padStart(3, "0")}`;
+      selectedBeads[code] = 0;
+    }
+
+    // Создание каталога бусин
+    function renderCatalog() {
+      const catalog = document.getElementById("beads");
+
+      catalog.innerHTML = Object.keys(selectedBeads)
+        .map(code => {
+          return `
+            <article class="card">
+              <div class="photo">
+                <img
+                  src="images/${code}.png"
+                  alt="${code}"
+                  onerror="showPhotoPlaceholder(this)"
+                >
+              </div>
+
+              <div class="card-info">
+                <div class="code">${code}</div>
+                <div class="name">Бусина ${code}</div>
+
+                <div class="counter">
+                  <button
+                    type="button"
+                    onclick="changeBead('${code}', -1)"
+                  >
+                    −
+                  </button>
+
+                  <span
+                    class="counter-value"
+                    id="count-${code}"
+                  >
+                    0
+                  </span>
+
+                  <button
+                    type="button"
+                    onclick="changeBead('${code}', 1)"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Если фотографии нет, показываем место под фото
+    function showPhotoPlaceholder(image) {
+      image.style.display = "none";
+
+      image.parentElement.innerHTML = `
+        <span>
+          МЕСТО<br>
+          ПОД ФОТО
+        </span>
+      `;
+    }
+
+    // Изменение количества конкретной бусины
+    function changeBead(code, amount) {
+      selectedBeads[code] = Math.max(
+        0,
+        selectedBeads[code] + amount
+      );
+
+      document.getElementById(`count-${code}`).textContent =
+        selectedBeads[code];
+
+      updateTotal();
+    }
+
+    // Общее количество выбранных бусин
+    function getBeadCount() {
+      return Object.values(selectedBeads)
+        .reduce((sum, count) => sum + count, 0);
+    }
+
+    // Выбранные шармики
+    function getSelectedCharms() {
+      return Array.from(
+        document.querySelectorAll(".charm:checked")
+      ).map(charm => charm.value);
+    }
+
+    // Разрешаем выбрать максимум 2 шармика
+    function limitCharms(clickedCharm) {
+      const charms = getSelectedCharms();
+
+      if (charms.length > 2) {
+        clickedCharm.checked = false;
+        alert("Можно выбрать максимум 2 металлических шармика.");
+      }
+
+      updateTotal();
+    }
+
+    // Расчёт итоговой суммы
+    function calculateTotal() {
+      const beadCount = getBeadCount();
+
+      let total = BASE_PRICE;
+
+      if (beadCount > INCLUDED_BEADS) {
+        total +=
+          (beadCount - INCLUDED_BEADS) * EXTRA_BEAD_PRICE;
+      }
+
+      if (document.getElementById("ribbon").checked) {
+        total += RIBBON_PRICE;
+      }
+
+      if (document.getElementById("figure").checked) {
+        total += FIGURE_PRICE;
+      }
+
+      return total;
+    }
+
+    // Обновление информации на экране
+    function updateTotal() {
+      const beadCount = getBeadCount();
+      const charmCount = getSelectedCharms().length;
+      const total = calculateTotal();
+
+      document.getElementById("beadCount").textContent =
+        beadCount;
+
+      document.getElementById("charmCount").textContent =
+        charmCount;
+
+      document.getElementById("total").textContent =
+        total.toFixed(2).replace(".", ",");
+    }
+
+    // Формирование текста заказа
+    function createOrderText() {
+      const beadCount = getBeadCount();
+      const charmNames = getSelectedCharms();
+
+      const selectedBeadsText = Object.entries(selectedBeads)
+        .filter(([code, count]) => count > 0)
+        .map(([code, count]) => `${code} × ${count}`)
+        .join("\n");
+
+      const ribbon = document.getElementById("ribbon").checked
+        ? "да"
+        : "нет";
+
+      const figure = document.getElementById("figure").checked
+        ? "да"
+        : "нет";
+
+      const name =
+        document.getElementById("name").value.trim() ||
+        "не указано";
+
+      const comment =
+        document.getElementById("comment").value.trim() ||
+        "нет";
+
+      const total = calculateTotal();
+
+      return `
+Новый заказ на брелок
+
+Бусины:
+${selectedBeadsText}
+
+Всего бусин: ${beadCount}
+
+Металлические шармики:
+${charmNames.length > 0 ? charmNames.join(", ") : "не выбраны"}
+
+Ленточка: ${ribbon}
+Фигурка из термомозаики: ${figure}
+
+Итого: ${total.toFixed(2).replace(".", ",")} BYN
+
+Имя или ник: ${name}
+
+Комментарий:
+${comment}
+      `.trim();
+    }
+
+    // Кнопка заказа
+    function sendOrder() {
+      const errorMessage =
+        document.getElementById("errorMessage");
+
+      const beadCount = getBeadCount();
+
+      if (beadCount < 5) {
+        errorMessage.textContent =
+          "Сначала выберите минимум 5 бусин.";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      errorMessage.textContent = "";
+
+      const orderText = createOrderText();
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(orderText)
+          .then(() => {
+            alert(
+              "Заказ скопирован. Открой Telegram и вставь его в чат."
+            );
+          })
+          .catch(() => {
+            showOrderText(orderText);
+          });
+      } else {
+        showOrderText(orderText);
+      }
+    }
+
+    // Запасной вариант, если копирование не сработало
+    function showOrderText(orderText) {
+      window.prompt(
+        "Скопируй текст заказа:",
+        orderText
+      );
+    }
+
+    // Запускаем каталог
+    renderCatalog();
+    updateTotal();
+  </script>
+
+</body>
+</html>
